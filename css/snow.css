@@ -1,0 +1,30 @@
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--opacity);
+  box-shadow: 0 0 3px rgba(115, 153, 177, 0.65);
+  animation: snow-fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -12px, 0); }
+  50% { transform: translate3d(var(--sway), 50vh, 0); }
+  to { transform: translate3d(0, calc(100vh + 12px), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
